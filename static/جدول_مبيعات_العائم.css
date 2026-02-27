@@ -1,0 +1,183 @@
+/* تطبيق اتجاه الكتابة حسب المحتوى على كامل الجدول */
+/* ---------------------------
+   رؤوس الأعمدة
+--------------------------- */
+#floatingTable th {
+  direction: rtl;         /* نص عربي افتراضي */
+  text-align: right;      /* محاذاة النص لليمين */
+}
+
+/* ---------------------------
+   محتوى الأعمدة
+--------------------------- */
+#floatingTable td {
+  direction: ltr;         /* اترك المحتوى لتحديده تلقائياً */
+  text-align: start;      /* المحاذاة حسب النص */
+  unicode-bidi: isolate;  /* لفصل اتجاه كل خلية */
+}
+/* ======================================= */
+#floatingModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 100;
+  width: 900px;
+  height: 350px;
+  background: white;
+  border: 1px solid #198754;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  overflow: auto;
+  z-index: 9999;
+  border-radius: 6px;
+}
+
+/* رأس المودال */
+#floatingModalHeader {
+  background-color: #198754;
+  color: white;
+  font-weight: bold;
+  cursor: move; /* قابل للسحب */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #198754;
+  padding: 6px 10px;
+  cursor: move;
+  user-select: none;
+}
+#floatingModalHeader .window-controls button {
+  background: #0f5132; /* لون الخلفية لتمييز الأزرار */
+  border: 1px solid white;
+  color: white;
+  font-size: 14px;
+  margin-left: 5px;
+  padding: 2px 6px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+/*
+/* زر الإغلاق */
+#closeModalBtn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+*/
+/* ======================================= */
+/* تعديل الجدول ليتمدد حسب محتوى الخلايا */
+#floatingTable {
+  table-layout: auto; /* يتم تحديد العرض حسب المحتوى */
+  width: 100%; /* تأكد من أن الجدول يأخذ عرض الحاوية بالكامل */
+}
+
+/* تثبيت رؤوس الأعمدة */
+#floatingTable th {
+  position: sticky;
+  top: 0;
+  background-color: #f2f2f2;  /* خلفية رأس الجدول */
+  font-weight: bold;
+  z-index: 2;  /* تأكد من أن الرأس يبقى فوق المحتوى */
+}
+
+/* إخفاء عناوين الأعمدة باستخدام الكلاسات الخاصة */
+#floatingTable th.col-user,
+#floatingTable th.col-from,
+#floatingTable th.col-time,
+#floatingTable th.col-check,
+#floatingTable th.col-index {
+  display: none;
+}
+
+/* إخفاء الأعمدة باستخدام الكلاسات الخاصة */
+#floatingTable td.col-user,
+#floatingTable td.col-from,
+#floatingTable td.col-time,
+#floatingTable td.col-check,
+#floatingTable td.col-index {
+  display: none;
+}
+
+/* محتوى المودال (الجدول) */
+#floatingModalContent {
+  padding: 10px;
+  max-height: 280px; /* تقريباً ارتفاع المودال بدون الرأس */
+  overflow-y: auto; /* تمرير عمودي إذا زاد المحتوى */
+  overflow-x: auto;   /* ← أضف هذا للتمرير الأفقي */
+}
+
+/* ======================================= */
+
+/* تنسيق الجدول داخل المودال */
+#floatingModalContent table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+#floatingModalContent th,
+#floatingModalContent td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+#floatingModalContent th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+/* إبقاء الصفوف hover لتسهيل القراءة */
+#floatingModalContent tr:hover {
+  background-color: #e8f5e9;
+  cursor: pointer;
+}
+
+/* لضبط scrollbar داخل المودال إذا الجدول كبير */
+#floatingModalContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+#floatingModalContent::-webkit-scrollbar-thumb {
+  background-color: rgba(25, 135, 84, 0.5);
+  border-radius: 3px;
+}
+
+
+
+#floatingModal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+#floatingModal th,
+#floatingModal td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+#floatingModal th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+#floatingModal tr:hover {
+  background-color: #e8f5e9;
+  cursor: pointer;
+}
+
+#floatingModal::-webkit-scrollbar {
+  width: 6px;
+}
+
+#floatingModal::-webkit-scrollbar-thumb {
+  background-color: rgba(25, 135, 84, 0.5);
+  border-radius: 3px;
+}
+
+
+
+

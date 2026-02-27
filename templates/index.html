@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- <title>فاتورة مبيعات صيدلية إحسان</title> -->
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- External CSS -->
+<!-- <link rel="stylesheet" href="/static/autocomplete.css"> -->
+
+<!-- 1️⃣ الأساس والتخطيط العام -->
+<link rel="stylesheet" href="{{ url_for('static', filename='ستايل.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='جدول_مبيعات_العائم.css') }}">
+
+
+<!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-pills"></i> فاتورة مبيعات صيدلية إحسان</h1>
+    <div>التاريخ: <span id="today-date"></span></div>
+  </div>
+
+<section class="grid">
+  <div>
+    <div><label>من</label><input id="من" placeholder="صيدلية إحسان العبد الله"></div>
+    <div><label>إلى</label><input id="buyer-name" placeholder="فاتورة نقدية"></div>
+  </div>
+  <div>
+    <div><label>التاريخ</label><input type="text" id="invoice-date" placeholder="يوم/شهر/سنة" /></div>
+    <div><label>الوقت</label><input type="text" id="invoice-time" placeholder="hh:mm:ss ص/م" /></div>
+  </div>
+  <div>
+    <div><label>المستخدم</label><input id="invoice-user" readonly></div>
+    <div><label>رقم الفاتورة</label><select id="invoice-number"></select></div>
+  </div>
+</section>
+
+<script>
+  document.getElementById("invoice-user").value = "{{ user_computer_info | safe }}";
+</script>
+
+
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>المادة</th><th>الكمية</th><th>المبلغ المقبوض من مادة واحدة</th><th>إيصال نسبة الربح إلى</th><th>حسم %</th>
+        <th>الإجمالي قبل الحسم</th><th>رقم الطبخة</th><th>قيمة الحسم</th><th>سعر المبيع</th><th>الإجمالي بعد الحسم</th>
+        <th>نسبة الربح</th><th>إجمالي الربح</th><th>التكلفة</th><th>إجمالي التكلفة</th><th>حذف</th>
+      </tr>
+    </thead>
+    <tbody id="items-tbody">
+      <tr>
+<td class="material-cell">
+  <div class="ghost-wrapper input-wrapper">
+    <input type="text" class="material-input ghost-input" data-field="name">
+    <span class="ghost-suggestion"></span>
+  </div>
+</td>
+
+
+        <td><input type="text" data-field="quantity" inputmode="decimal"></td>
+        <td><input type="number" data-field="receivedAmount"></td>
+        <td><input type="number" data-field="إيصال_نسبة_الربح_إلى"></td>
+        <td><input type="number" data-field="discountPercent"></td>
+        <td><input type="number" data-field="totalBeforeDiscount" readonly></td>
+        <td><input type="text" data-field="batchNo" readonly></td>
+        <td><input type="number" data-field="discountValue" readonly></td>
+        <td><input type="number" data-field="sellPrice" readonly></td>
+        <td><input type="number" data-field="totalAfterDiscount" readonly></td>  
+        <td><input type="number" data-field="profitPercentReal" readonly></td>
+        <td><input type="number" data-field="totalProfit" readonly></td>
+        <td><input type="number" data-field="cost" readonly></td>
+        <td><input type="number" data-field="totalCost" readonly></td>
+  <td>
+    <button type="button" class="btn btn-delete">❌</button>
+  </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>المجموع</td><td id="sum-qty">0</td><td id="sum-received">0</td><td></td><td></td>
+        <td id="sum-before">0</td><td></td><td id="sum-discount">0</td><td></td><td id="sum-after" class="sum-after-highlight"></td>
+        <td></td><td id="sum-profit">0</td><td></td><td id="sum-cost">0</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<div class="actions">
+<!-- <button class="btn btn-save">حفظ</button> -->
+<!-- <button id="openModalBtn" class="btn btn-modal">عرض مبيعات</button> -->
+<!-- <button class="btn btn-calc">حساب</button> -->
+<!-- <button class="btn btn-add">إضافة سطر</button> -->
+<!-- <button class="btn btn-print">طباعة</button> -->
+
+<button id="saveInvoiceBtn" class="btn btn-save">حفظ</button>
+<button id="openModalBtn" class="btn btn-modal">عرض مبيعات</button>
+<button id="calculate-btn" class="btn btn-calc">حساب</button>
+<button id="addRowBtn" class="btn btn-add">إضافة سطر</button>
+<button id="print-btn" class="btn btn-print">طباعة</button>
+</div>
+
+<!-- معلق حاليا
+<!-- النموذج العائم -->
+<div id="floatingModal">
+
+  <div id="floatingModalHeader">
+    جدول المبيعات
+    <button id="closeModalBtn" type="button">✖</button>
+  </div>
+
+  <!-- مقبض اليسار -->
+  <div class="resize-handle resize-left"></div>
+  <!-- مقبض اليمين -->
+  <div class="resize-handle resize-right"></div>
+ <!-- مقبض فوق -->
+  <div class="resize-handle resize-top"></div>
+  <!-- مقبض تحت -->
+  <div class="resize-handle resize-bottom"></div>
+
+  <table id="floatingTable">
+    <thead>
+      <tr>
+        <th>المادة</th>
+        <th>الكمية</th>
+        <th>سعر المبيع</th>
+        <th>حسم %</th>
+        <th>رقم الطبخة</th>
+        <th>رقم الفاتورة</th>
+<th class="col-user">المستخدم</th> <!-- عملنالا كلاس مشان نخفيها بواسطة ال css -->
+<th class="col-from">من</th> <!-- عملنالا كلاس مشان نخفيها بواسطة ال css -->
+        <th>إلى</th>
+        <th>التاريخ</th>
+<th class="col-time">الوقت</th> <!-- عملنالا كلاس مشان نخفيها بواسطة ال css -->
+<th class="col-check">تحديد</th> <!-- عملنالا كلاس مشان نخفيها بواسطة ال css -->
+<th class="col-index">ترقيم</th> <!-- عملنالا كلاس مشان نخفيها بواسطة ال css -->
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</div>
+-->
+
+<div id="floatingModal">
+
+<!--
+  <div id="floatingModalHeader">
+    جدول المبيعات
+    <button id="closeModalBtn" type="button">✖</button>
+  </div>
+-->
+
+<div id="floatingModalHeader">
+  <span class="window-title">جدول المبيعات</span>
+  <div class="window-controls">
+    <button id="minimizeBtnWindow" type="button">🗕</button>
+    <button id="maximizeBtnWindow" type="button">🗖</button>
+    <button id="closeBtnWindow" type="button">✖</button>
+  </div>
+</div>
+
+  <!-- resize handles -->
+  <div class="resize-handle resize-left"></div>
+  <div class="resize-handle resize-right"></div>
+  <div class="resize-handle resize-top"></div>
+  <div class="resize-handle resize-bottom"></div>
+
+  <!-- جدول الرأس فقط -->
+  <table id="floatingTableHeader">
+    <thead>
+      <tr>
+        <th>المادة</th>
+        <th>الكمية</th>
+        <th>سعر المبيع</th>
+        <th>حسم %</th>
+        <th>رقم الطبخة</th>
+        <th>رقم الفاتورة</th>
+        <th class="col-user">المستخدم</th>
+        <th class="col-from">من</th>
+        <th>إلى</th>
+        <th>التاريخ</th>
+        <th class="col-time">الوقت</th>
+        <th class="col-check">تحديد</th>
+        <th class="col-index">ترقيم</th>
+      </tr>
+    </thead>
+  </table>
+
+  <!-- div للتمرير العمودي/الأفقي -->
+  <div style="overflow:auto; max-height:280px;">
+    <table id="floatingTable">
+      <tbody></tbody>
+    </table>
+  </div>
+
+</div>
+
+
+<!-- روابط السكربتات -->
+<script src="/static/sales.modal.js"></script>   <!-- هذه يجب ان تكون قبل كور -->
+<script type="module" src="/static/invoice.core.js"></script>
+<script type="module" src="/static/autocomplete.ui.js"></script>
+<script src="/static/autocomplete.data.js"></script>
+
+
+<!-- --------------------------------------------- -->
+
+
+</body>
+</html>

@@ -1,0 +1,577 @@
+/* =====================================================
+   Invoice Table Fields CSS
+   - المادة، الكمية، المقبوض، إيصال نسبة الربح، خصم، الإجمالي، الربح، التكلفة
+===================================================== */
+
+/* قائمة الاقتراحات */
+.autocomplete-list {
+  position: absolute; /* تموضع حر */
+  top: 100%; /* تحت الحقل */
+  right: 0;
+  z-index: 9999 !important;         /* تأكد أن القائمة فوق كل شيء */
+  background: #fff;
+  border: 1px solid #ccc;
+  max-height: 360px; /* أقصى ارتفاع */
+  overflow: auto; /* تمرير */
+  font-size: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  pointer-events: auto !important;
+}
+
+/* ===== Material Cell with Ghost Suggestion ===== */
+.material-cell {
+  position: relative !important;
+  z-index: 10 !important;           /* أعلى من معظم العناصر */
+  overflow: visible !important;
+  padding: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  pointer-events: auto !important;
+}
+.material-cell input {
+  width: 100%; 
+  min-width: 250px; /* تكبير حقل الإدخال داخل الخلية */
+}
+
+.material-cell .ghost-wrapper {
+  position: relative !important;
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: auto !important;
+}
+
+.material-cell .ghost-input {
+  position: relative !important;
+  width: 100%;
+  padding: 4px 6px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  z-index: 3;
+  box-sizing: border-box;
+  pointer-events: auto !important;
+}
+
+.material-cell .ghost-suggestion {
+  position: absolute;
+  top: 0;
+  right: 0; /* RTL */
+  color: rgba(25,135,84,0.4);
+  pointer-events: none;
+  z-index: 1;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 6px;
+}
+
+.material-cell .ghost-suggestion::after {
+  content: attr(data-ghost);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 6px;
+  color: rgba(25, 135, 84, 0.4);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ===== General Input Styling ===== 
+td input[type="text"],
+td input[readonly],
+td input[type="number"] { 
+/*  width: 100%; */
+  min-width: 40px;
+/*  max-width: 300px; */
+  display: inline-block;
+  padding: 4px 6px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: all 0.25s ease; 
+
+  background-color: #f3f4f6;
+  cursor: default;
+  color: #111827;
+/*  text-align: center; */
+/*  text-align: left; */
+  text-align: right;
+} */
+
+td input[readonly]{
+  text-align: left; 
+}
+
+/* التركيز */
+td input:focus {
+  border-color: #198754;
+  box-shadow: 0 0 10px rgba(25,135,84,0.4);
+  background: #fff;
+}
+
+
+
+/* ===== Readonly fields ===== */
+ td input[type="text"],
+ td input[type="number"],
+ td input[readonly] {
+  min-width: 40px;
+/*  max-width: 300px;  */
+  display: inline-block;
+  width: 100%;  
+  padding: 4px 6px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: all 0.25s ease; 
+  background-color: #f3f4f6;
+  cursor: default;
+  color: #111827;
+} 
+
+td input[readonly][data-field="totalAfterDiscount"] {
+    background-color: #f3e5f5;
+    font-weight: bold;
+    color: #2c3e50;
+    text-align: left;
+    width: auto;  
+}
+
+/* ===== تخصيص الألوان لكل خانة ===== */
+td input[data-field="totalAfterDiscount"] { background: #0d6efd; color: #fff; font-weight: 700; }
+
+/* td input[data-field="quantity"] { background: #f0f9ff; }
+td input[data-field="receivedAmount"] { background: #fef9c3; }
+td input[data-field="إيصال_نسبة_الربح_إلى"] { background: #dcfce7; }
+td input[data-field="discountPercent"] { background: #fef2f2; }
+td input[data-field="totalBeforeDiscount"] { background: #e0f2fe; }
+td input[data-field="batchNo"] { background: #f3f4f6; }
+td input[data-field="discountValue"] { background: #fde68a; }
+td input[data-field="sellPrice"] { background: #e0f7fa; }
+td input[data-field="totalAfterDiscount"] { background: #0d6efd; color: #fff; font-weight: 700; }
+td input[data-field="profitPercentReal"] { background: #dcfce7; color: #15803d; }
+td input[data-field="totalProfit"] { background: #22c55e; color: #fff; font-weight: 700; }
+td input[data-field="cost"] { background: #fee2e2; color: #dc2626; }
+td input[data-field="totalCost"] { background: #f87171; color: #fff; font-weight: 700; }
+ */
+/* ===== Table Footer Totals ===== */
+tfoot td {
+  font-weight: 700;
+  text-align: center;
+  padding: 6px 4px;
+  border-top: 2px solid #0d6efd;
+  background: linear-gradient(to left, #10b981, #059669);
+  color: #fff;
+}
+
+/* أرقام الربح */
+/* #sum-profit {
+  background: #052e1a;
+  color: #22c55e;
+  border-radius: 6px;
+} */
+
+/* أرقام التكلفة */
+/* #sum-cost {
+  background: #3b0a0a;
+  color: #ef4444;
+  border-radius: 6px;
+} */
+
+/* عدد الأصناف */
+/* #sum-qty {
+  background: #1e3a8a;
+  color: #60a5fa;
+  border-radius: 6px;
+} */
+/* ======================================= */
+.ac-row {
+  display: grid; /* استخدام CSS Grid */
+  grid-template-columns:
+    160px 120px 90px 70px 90px
+    120px 130px 180px 140px
+    110px 110px 120px 160px
+    90px 110px; /* تحديد عرض كل عمود */
+  align-items: center; /* توسيط عمودي */
+  text-align: center; /* توسيط أفقي */
+  cursor: pointer; /* يتحول ليد */
+}
+
+/* عند المرور */
+.ac-row:hover {
+  background: #e0f2fe; /* أزرق فاتح */
+}
+
+/* عند التحديد */
+.ac-row.active {
+  background: #bfdbfe !important; /* أزرق أغمق */
+}
+/* ======================================= */
+/* =====================================================
+   1️⃣ حاوية الأزرار
+===================================================== */
+
+.actions {
+  display: flex;              /* ترتيب الأزرار بجانب بعضها */
+  gap: 10px;                  /* مسافة بين كل زر */
+  margin-top: 12px;           /* مسافة فوق الأزرار */
+  flex-wrap: wrap;            /* التفاف الأزرار عند صغر الشاشة */
+}
+
+
+/* =====================================================
+   2️⃣ الشكل الأساسي لكل زر
+===================================================== */
+
+.btn {
+  position: relative;         /* يسمح بإضافة تأثيرات داخلية */
+  overflow: hidden;           /* يمنع خروج تأثير اللمعة */
+  border: none;               /* إزالة الإطار الافتراضي */
+  cursor: pointer;            /* تحويل المؤشر لليد */
+  font-size: 14px;            /* حجم النص */
+  font-weight: 600;           /* سماكة النص */
+  padding: 12px 24px;         /* مسافة داخلية */
+  border-radius: 50px;        /* شكل كبسولة */
+  transition: all 0.25s ease; /* حركة سلسة */
+  transform-style: preserve-3d; /* تفعيل تأثير 3D */
+  
+  box-shadow:                 /* ظل احترافي متعدد الطبقات */
+    0 6px 0 rgba(0,0,0,0.25),
+    0 15px 25px rgba(0,0,0,0.25);
+}
+
+
+/* =====================================================
+   3️⃣ تأثير Hover
+===================================================== */
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.05); /* رفع الزر قليلاً */
+  box-shadow:
+    0 12px 0 rgba(0,0,0,0.2),
+    0 25px 40px rgba(0,0,0,0.35);
+}
+
+
+/* =====================================================
+   4️⃣ تأثير الضغط
+===================================================== */
+
+.btn:active {
+  transform: translateY(2px) scale(0.97); /* نزول الزر عند الضغط */
+  box-shadow: 0 2px 0 rgba(0,0,0,0.3);    /* تقليل الظل */
+}
+
+
+/* =====================================================
+   5️⃣ تأثير اللمعة المتحركة
+===================================================== */
+
+.btn::before {
+  content: "";                        /* عنصر وهمي */
+  position: absolute;                 /* داخل الزر */
+  top: 0;
+  left: -120%;                        /* يبدأ خارج الزر */
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.8),
+    transparent
+  );                                  /* تأثير لمعان */
+  transform: skewX(-25deg);           /* ميلان اللمعة */
+  transition: left 0.7s ease;         /* حركة انزلاق */
+}
+
+.btn:hover::before {
+  left: 140%;                         /* تمرير اللمعة عبر الزر */
+}
+
+
+/* =====================================================
+   6️⃣ ألوان الأزرار (Variants)
+===================================================== */
+
+/* زر إضافة سطر */
+.btn-add {
+  background-color: #bfef45;  /* لون ليموني */
+  color: #000;                /* نص أسود */
+}
+
+/* زر الحساب */
+.btn-calc {
+  background-color: #198754;  /* أخضر */
+  color: #fff;                /* نص أبيض */
+}
+
+/* زر الطباعة */
+.btn-print {
+  background-color: #ffc107;  /* أصفر */
+  color: #212529;             /* رمادي داكن */
+}
+
+/* زر الحفظ */
+.btn-save {
+  background-color: #dc3545;  /* أحمر */
+  color: #fff;                /* نص أبيض */
+}
+
+/* زر عرض المبيعات */
+.btn-modal {
+  background-color: #3b82f6; /* أزرق مشابه لرأس الصفحة */
+  color: #fff;          /* نص أبيض */
+}
+
+/* زر حذف سطر */
+.btn-delete {
+  background-color: #dc3545; /* أحمر */
+  color: #fff;          /* نص أبيض */
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+/* =====================================================
+   7️⃣ إخفاء الأزرار عند الطباعة
+===================================================== */
+
+@media print {
+  .btn {
+    display: none;            /* إخفاء جميع الأزرار عند الطباعة */
+  }
+}
+/* ========================================================== */
+/* =====================================================
+   Grid Layout for Custom Fields
+===================================================== */
+
+.grid {
+  display: flex;               /* ترتيب المجموعات أفقي */
+  gap: 20px;                   /* مسافة بين المجموعات */
+  flex-wrap: wrap;             /* التفاف إذا صغر العرض */
+}
+
+/* كل مجموعة عمودين */
+.grid > div {
+  display: flex;
+  flex-direction: column;      /* خانتين فوق بعض */
+  gap: 12px;                   /* مسافة بين الخانتين */
+  flex: 1;                     /* توزيع متساوي لكل مجموعة */
+  min-width: 150px;            /* ضمان الحد الأدنى للعرض */
+}
+
+/* ستايلات عامة للـ inputs */
+.grid input,
+.grid select {
+  width: 100%; 
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+/* عند التركيز */
+.grid input:focus,
+.grid select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 6px rgba(59,130,246,0.3);
+  background: #fff;
+}
+
+/* تخصيص ألوان الحقول */
+#من,
+#buyer-name {
+  background-color: #f9fafb;
+}
+
+#invoice-date,
+#invoice-time {
+  background-color: #f0f8ff;
+  text-align: center;
+}
+
+#invoice-user {
+  background-color: #fef9c3;
+  text-align: center;
+  cursor: not-allowed;
+}
+
+#invoice-number {
+  background-color: #e0f2fe;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Placeholder Style */
+#من::placeholder,
+#buyer-name::placeholder,
+#invoice-date::placeholder,
+#invoice-time::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+  font-style: italic;
+}
+/* ======================================= */
+/* حاوية القائمة المنسدلة */
+.dropdown {
+  border: 1px solid #ccc; /* إطار رمادي خفيف */
+  width: 300px; /* عرض ثابت للقائمة */
+}
+
+/* رأس القائمة */
+.dropdown-header {
+  background: #198754; /* أخضر صيدلي */
+  color: #fff; /* نص أبيض */
+  padding: 8px; /* مسافة داخلية */
+  font-weight: bold; /* خط عريض */
+}
+
+/* عنصر داخل القائمة */
+.dropdown-item {
+  padding: 8px; /* مسافة داخلية */
+  cursor: pointer; /* مؤشر يد */
+}
+
+/* تأثير المرور */
+.dropdown-item:hover {
+  background: #f1f1f1; /* خلفية رمادية عند hover */
+}
+
+/* ======================================= */
+* {
+  box-sizing: border-box; /* احتساب padding داخل العرض */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif; /* خط عربي جميل */
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  min-height: 100vh;
+  padding: 15px;
+}
+
+.container {
+  max-width: 95vw;
+  margin: auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.15);
+}
+
+.header {
+  background: linear-gradient(135deg,#1e40af,#3b82f6);
+  color: #fff;
+  padding: 25px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+/* ======================================= */
+input[type="date"] {
+  direction: rtl; /* اتجاه من اليمين */
+  text-align: right; /* محاذاة يمين */
+}
+/* ======================================= */
+#spinner {
+  position: fixed; /* يغطي الشاشة */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4); /* تعتيم */
+  display: flex;
+  justify-content: center; /* توسيط أفقي */
+  align-items: center; /* توسيط عمودي */
+  flex-direction: column;
+  z-index: 9999;
+  color: white;
+  font-size: 20px;
+}
+
+/* دائرة التحميل */
+.loader {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #3498db;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+/* حركة الدوران */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* ======================================= */
+/* الإجمالي النهائي بعد الحسم */
+ .sum-after-highlight {
+  background: linear-gradient(135deg, #0d6efd, #0a58ca); /* تدرج أزرق */ 
+/*  color: #fff; /* نص أبيض */ */
+/*  font-size: 16px; */
+/*  font-size: 17px; /* حجم خط */ */
+/*  border-radius: 8px; /* حواف ناعمة */ */
+/*  border: 1px solid #0a58ca;  /* إطار */ */
+/*  box-shadow: 0 0 6px rgba(13,110,253,0.4); /* ظل خفيف */ */
+/*  position: relative; /* مرجع للعنصر الوهمي */ */
+/*  display: inline-block; /* يسمح بتحديد عرض */ */
+/*  width: 100%; /* عرض كامل */ */
+/*  max-width: 300px; /* حد أقصى */ */
+/*  margin: 10px auto; /* توسيط */ */
+/*  font-weight: bold; /* خط ثقيل */ */
+/*  text-align: center; /* توسيط النص */ */
+/*  padding: 10px; /* مسافة داخلية */ */
+/*  transition: transform 0.25s ease; /* حركة سلسة */ */
+} 
+
+/* تأثير رفع */
+ .sum-after-highlight:hover {
+  transform: translateY(-3px);
+} 
+/* ======================================= */
+tfoot tr {
+  background: #1f2937; /* رمادي داكن */
+  border-top: 3px solid #0d6efd; /* خط علوي أزرق */
+  font-weight: bold;
+}
+
+tfoot td {
+  background: #20b2aa; /* تركواز */
+  color: #fff; /* نص أبيض */
+  padding: 10px 8px;
+  border: 1px solid #374151;
+  text-align: center;
+}
+
+/* عند المرور */
+tfoot td:hover {
+  background: #374151;
+  transition: 0.2s;
+}
+/* ======================================= */
+/* اعطِ الخلايا حجم تلقائي للعرض */
+ .material-cell input,
+.material-cell textarea {
+/*  width: auto; */
+/*  width: 100%; */
+/*  min-width: 100px; */ /* تعيين الحد الأدنى من العرض */ 
+/*  max-width: 300px; */ /* الحد الأقصى لعرض الحقل */ 
+  padding: 5px;  
+} 
