@@ -16,7 +16,15 @@ app = Flask(__name__)
 
 
 #----------------------------------------------------
-DB_PATH = r"D:\PharmacyInvoice\mymdb.accdb"
+# DB_PATH = r"D:\PharmacyInvoice\mymdb.accdb"
+import os
+
+# المسار النسبي داخل المشروع
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "data", "mymdb.accdb")
+
+# أو دع المستخدم يحدد المسار بنفسه عبر متغير بيئي
+DB_PATH = os.getenv("DB_PATH", os.path.join(BASE_DIR, "mymdb.accdb"))
 
 def get_conn():
     return pyodbc.connect(
@@ -409,4 +417,5 @@ if __name__ == "__main__":
     run_query1()
 
     app.run(port=8000, debug=True)
+
 
